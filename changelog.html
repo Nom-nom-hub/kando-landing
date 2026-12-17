@@ -131,7 +131,7 @@
       <h1>Every release,<br><em>in the open.</em></h1>
       <p class="lead">What is new in Kando, what changed, and what it means for your team. No quiet edits. Every version gets an entry here.</p>
       <div class="hero-meta">
-        <span class="pill"><i></i> Latest: v1.0.0</span>
+        <span class="pill"><i></i> Latest: v1.2.1</span>
         <span class="pill">December 2026</span>
       </div>
     </div>
@@ -141,11 +141,154 @@
     <aside class="side" aria-label="Releases">
       <h5>Releases</h5>
       <div id="side-list">
-        <a href="#v1-0-0" class="active">v1.0.0 <span>Latest</span></a>
+        <a href="#v1-2-1" class="active">v1.2.1 <span>Latest</span></a>
+        <a href="#v1-2-0">v1.2.0</a>
+        <a href="#v1-1-0">v1.1.0</a>
+        <a href="#v1-0-0">v1.0.0</a>
       </div>
     </aside>
 
     <div>
+      <article class="release rv in" id="v1-2-1">
+        <div class="rel-head">
+          <span class="tag">1.2.1</span>
+          <span class="tag mint">Latest</span>
+          <span class="rel-date">December 17, 2026</span>
+        </div>
+        <h2>Collection card fixes, status chip polish, resizable panes and Owner mode</h2>
+        <p class="rel-sum">Kando 1.2.1 fixes collection board card buttons, makes the status chip overlay a fixed header slot with no layout shift, adds resizable Inbox, Planner and Board panes, and adds an explicit Owner mode for self-hosted testing.</p>
+
+        <div class="group">
+          <h3>Collection card fixes</h3>
+          <ul class="items">
+            <li>On Boards home in By collection view, the favourite star and open buttons sit side by side in fixed slots with a gap on the board cover.</li>
+            <li>They never overlap each other, the title, the badges or the cover edge, including narrow collection columns and phones.</li>
+            <li>The board menu stays in the title row, and clicking the cover still opens the board.</li>
+          </ul>
+        </div>
+
+        <div class="group">
+          <h3>Status chip polish</h3>
+          <ul class="items">
+            <li>The status chip overlays a fixed slot in the top bar and causes zero layout shift when it appears, changes text or fades.</li>
+            <li>The message truncates while Undo and Dismiss stay visible and fully inside the viewport at 1440, 1280, 1024 and mobile widths.</li>
+          </ul>
+        </div>
+
+        <div class="group">
+          <h3>Resizable panes</h3>
+          <ul class="items">
+            <li>On screens 1100px and wider, Inbox, Planner and Board panes sit side by side with draggable dividers, saved widths, keyboard resizing, double-click reset and smooth transitions.</li>
+            <li>Below 1100px the panes become full views via tabs and the phone bottom bar.</li>
+          </ul>
+        </div>
+
+        <div class="group">
+          <h3>Owner mode for self-hosted testing</h3>
+          <ul class="items">
+            <li>Set KANDO_OWNER_PRO=1 on a self-hosted server to treat the whole single workspace as licensed Team (owner) with all Pro/Team features and unlimited active users, without billing or a license key.</li>
+            <li>Owner mode is off by default, ignored in hosted mode, and cannot be turned on by regular users.</li>
+            <li>Plan &amp; billing and Admin show a small Team (owner) / Owner mode label; README and SELF-HOSTING.md document the switch and the Windows PowerShell command.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="release rv in" id="v1-2-0">
+        <div class="rel-head">
+          <span class="tag">1.2.0</span>
+          <span class="rel-date">December 17, 2026</span>
+        </div>
+        <h2>Pricing, remote access, richer boards and in-app updates</h2>
+        <p class="rel-sum">Kando 1.2.0 adds Free, Pro and Team plans, remote access with QR codes, Tailscale and your own domain, a visual, UX and media upgrade, in-app updates for Admins, and a UX/readability polish sprint.</p>
+
+        <div class="group">
+          <h3>Plans and pricing</h3>
+          <ul class="items">
+            <li>Kando has three plans: Free, Pro and Team. There is no Business plan.</li>
+            <li>Free includes the full local app, hosted workspaces up to 3 active users, and self-hosted servers up to 10 active users.</li>
+            <li>Pro is $39 per year for one person and adds advanced automation, time tracking, dependencies, workload, portfolios, saved filters, advanced export and custom themes.</li>
+            <li>Team is $30 per month flat for the whole workspace and adds unlimited active users and every Pro feature for every member.</li>
+          </ul>
+        </div>
+
+        <div class="group">
+          <h3>Remote access</h3>
+          <ul class="items">
+            <li>Admin → Access shows local network addresses with copy buttons and QR codes made by Kando itself.</li>
+            <li>Remote access is off by default and has guided steps for Tailscale and for your own domain with HTTPS.</li>
+            <li>Invite links use KANDO_BASE_URL when set, and sync and live updates work from LAN, Tailscale and public HTTPS addresses.</li>
+          </ul>
+        </div>
+
+        <div class="group">
+          <h3>Visual, UX and media upgrade</h3>
+          <ul class="items">
+            <li>Boards have 15 background themes, colored list panels, card covers, labels, due badges and member avatars.</li>
+            <li>Lists have inline quick add, persisted collapse, color and sort menus, and the board ends with Add another list.</li>
+            <li>Inbox and Planner are compact and clear, and phones get a fixed bottom bar for Inbox, Planner, Board and Switch boards.</li>
+            <li>Audio and video attachments play inline, Loom, YouTube and Vimeo links get preview covers and players, and a Record voice note button saves a clip as an attachment.</li>
+            <li>Filters, search, saved filters, Undo and a shortcut sheet cover everyday board work.</li>
+          </ul>
+        </div>
+
+        <div class="group">
+          <h3>In-app updates</h3>
+          <ul class="items">
+            <li>Admins see a friendly update notice inside Kando when a new version is available, with a What's new list before choosing Update now or Later.</li>
+            <li>Update now takes a fresh safety backup, downloads and checks the release, then restarts Kando on the same port and data folder.</li>
+            <li>If an update fails, Kando rolls back to the previous version and keeps your data untouched.</li>
+            <li>Admin → Updates shows the current version, last checked time, feed URL, Check for updates and the update history.</li>
+          </ul>
+        </div>
+
+        <div class="group">
+          <h3>UX and readability polish</h3>
+          <ul class="items">
+            <li>Cards drag between lists with a mouse from the card body or with touch from the grip, keep their order, and persist after reload and team sync.</li>
+            <li>Body text is 15–16px, card titles are 15–16px, and no important label drops under 13px.</li>
+            <li>Contrast is checked in light and dark mode, and the Dashboard Cards per list title stays inside its panel.</li>
+            <li>Boards home is compact with Recently viewed and Your boards above the fold, and collections sit side by side.</li>
+            <li>Inbox has compact rows, filter tabs with counts, collapsible sections and one-line card meta.</li>
+            <li>The sidebar follows the theme, every page shares one app shell, and a quiet inline status chip replaces bottom toasts.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="release rv in" id="v1-1-0">
+        <div class="rel-head">
+          <span class="tag">v1.1.0</span>
+          <span class="rel-date">December 17, 2026</span>
+        </div>
+        <h2>Kando 1.1 — self-hosting made simple</h2>
+        <p class="rel-sum">Kando 1.1 makes running your own team server easy from the first minute. Ready-made downloads for every desktop system, a guided first-run setup, and an invite panel that gets your team in without reading a manual.</p>
+
+        <div class="group">
+          <h3>Ready to use downloads</h3>
+          <ul class="items">
+            <li><b>Every system.</b> Kando ships built for Windows, Linux and macOS, so you never build from source. Each download includes the web app and the server in one package.</li>
+            <li><b>One command install.</b> Install scripts for Windows, Linux and macOS set Kando up in one step.</li>
+            <li><b>Start files included.</b> A simple start file opens Kando on a port you choose, and any port conflict tells you how to pick another.</li>
+          </ul>
+        </div>
+
+        <div class="group">
+          <h3>Guided first run</h3>
+          <ul class="items">
+            <li><b>Setup wizard.</b> On first start Kando asks for your admin account, your team name, and whether new people can sign up or need an invite.</li>
+            <li><b>Share address.</b> Choose how people reach your server, on your home network or through your own address.</li>
+            <li><b>Clear guide.</b> A self-hosting guide walks through install, start, backups and updates in plain words.</li>
+          </ul>
+        </div>
+
+        <div class="group">
+          <h3>Get your team in</h3>
+          <ul class="items">
+            <li><b>Invite panel.</b> Admin has a Get your team in panel with invite links you can copy and send.</li>
+            <li><b>Invite links use your address.</b> Links point to the address people use to reach your server, so they work on the first click.</li>
+          </ul>
+        </div>
+      </article>
+
       <article class="release rv in" id="v1-0-0">
         <div class="rel-head">
           <span class="tag">v1.0.0</span>
