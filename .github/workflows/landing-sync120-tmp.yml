@@ -1,0 +1,38 @@
+name: Landing sync 1.2.0 temp
+
+on:
+  push:
+    branches: [main]
+    paths: ['landing120.ready']
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Download and apply landing 1.2.0 mirror
+        run: |
+          set -euo pipefail
+          curl -fsSL 'https://tmpfiles.org/dl/1797623721.3df66600aada1e45/wSALBX5q26Ee/landing-120-bundle.tar.xz' -o /tmp/bundle.tar.xz
+          echo 'c228500051099719a2e44c8eadb5bc94581eb7876cea48eb41a0877760e272f0  /tmp/bundle.tar.xz' | sha256sum -c -
+          rm -rf updates/v1.2.0
+          tar -xJf /tmp/bundle.tar.xz -C .
+          ls -lh updates/v1.2.0
+          git config user.name 'Kando Release Bot'
+          git config user.email 'actions@users.noreply.github.com'
+          git add -A
+          git commit -m 'Mirror Kando 1.2.0 archives and point feed at public URLs'
+          git push origin HEAD:main
+      - name: Remove temporary workflow and marker
+        run: |
+          set -euo pipefail
+          git pull --rebase origin main
+          git rm -q .github/workflows/landing-sync120-tmp.yml landing120.ready
+          git commit -m 'Remove temporary landing 1.2.0 sync workflow'
+          git push origin HEAD:main
