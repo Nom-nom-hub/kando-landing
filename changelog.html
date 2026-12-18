@@ -131,7 +131,7 @@
       <h1>Every release,<br><em>in the open.</em></h1>
       <p class="lead">What is new in Kando, what changed, and what it means for your team. No quiet edits. Every version gets an entry here.</p>
       <div class="hero-meta">
-        <span class="pill"><i></i> Latest: v1.2.1</span>
+        <span class="pill"><i></i> Latest: v1.2.2</span>
         <span class="pill">December 2026</span>
       </div>
     </div>
@@ -141,7 +141,8 @@
     <aside class="side" aria-label="Releases">
       <h5>Releases</h5>
       <div id="side-list">
-        <a href="#v1-2-1" class="active">v1.2.1 <span>Latest</span></a>
+        <a href="#v1-2-2" class="active">v1.2.2 <span>Latest</span></a>
+        <a href="#v1-2-1">v1.2.1</a>
         <a href="#v1-2-0">v1.2.0</a>
         <a href="#v1-1-0">v1.1.0</a>
         <a href="#v1-0-0">v1.0.0</a>
@@ -149,10 +150,49 @@
     </aside>
 
     <div>
+      <article class="release rv in" id="v1-2-2">
+        <div class="rel-head">
+          <span class="tag">1.2.2</span>
+          <span class="tag mint">Latest</span>
+          <span class="rel-date">December 18, 2026</span>
+        </div>
+        <h2>Full mobile redesign, no-sidebar workspace and searchable board switcher</h2>
+        <p class="rel-sum">Kando 1.2.2 removes the desktop sidebar, adds full-width Inbox, Planner and Board panes with a searchable board switcher, fixes update notices, and brings a full mobile redesign with a compact top bar, bottom-sheet filters, one-list board view and full-screen card detail.</p>
+
+        <div class="group">
+          <h3>Workspace and navigation</h3>
+          <ul class="items">
+            <li>The desktop left sidebar is removed; the workspace uses the full window width with a clean top bar and a dedicated board switcher.</li>
+            <li>Inbox, Planner and Board sit side by side on desktop as full-width resizable panes with saved widths, keyboard resizing, double-click reset and smooth open and close transitions.</li>
+            <li>Dragging a pane divider deep into its neighbour closes that pane like a drawer; it reopens from its pane toggle button or the phone bottom bar.</li>
+            <li>The searchable board switcher opens from the top bar on every view and on phones, with Recent boards first, then Starred and All boards, filtering by title and description and full keyboard support.</li>
+            <li>The normal app footer shows the real app version (Kando · v1.2.2) and no longer shows the Reset sample data link; that link stays in Settings and demo builds.</li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>Update notice fixes</h3>
+          <ul class="items">
+            <li>Try again in the update dialog opens the confirm box again with a clean state.</li>
+            <li>A failed update result is hidden after that version is installed or a newer release is found, and stays only in history.</li>
+            <li>If a stored archive URL returns 404 or 410, the server re-fetches the update feed once and retries the same version with fresh sha256 and size checks before recording a failure.</li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>Full mobile redesign</h3>
+          <ul class="items">
+            <li>Compact 64px top bar with home, the board switcher, search and the Workspace menu; it never wraps or overflows on 360–430px screens, and Team Admin and Sign out live in Settings.</li>
+            <li>Filters, search, sort and view controls collapse into one Filter or Search button with an active-count badge. The bottom sheet has Reset and Apply buttons, and active filters show as removable chips.</li>
+            <li>Boards home is a single column of thumb-sized cards, and the board view shows one full-width list at a time with a scrollable list-tab row.</li>
+            <li>Inbox, My cards, Planner, Calendar, Dashboard, Reports, Activity, Archive, Settings and Admin use readable rows with no text under 13px, 44px touch targets and no horizontal page scroll.</li>
+            <li>Card detail and dialogs open full-screen on phones with a scrollable body, sticky bottom action bar, inline media and an easy close button, and quick card actions show directly on touch screens.</li>
+            <li>The bottom nav has safe-area padding and a clear active state, and never covers content.</li>
+          </ul>
+        </div>
+      </article>
+
       <article class="release rv in" id="v1-2-1">
         <div class="rel-head">
           <span class="tag">1.2.1</span>
-          <span class="tag mint">Latest</span>
           <span class="rel-date">December 17, 2026</span>
         </div>
         <h2>Collection card fixes, status chip polish, resizable panes and Owner mode</h2>

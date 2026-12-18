@@ -230,6 +230,22 @@
   .wait .ok{padding:15px 18px;border-radius:14px;background:rgba(201,163,106,.14);border:1px solid rgba(201,163,106,.5);color:#f4e9d5;font-size:14.5px;display:none}
   .wait .ok.show{display:block;animation:pop .4s var(--ease)}
   @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+  .mobile-show{margin-top:110px;padding-top:64px;border-top:1px solid rgba(255,255,255,.08)}
+  .mobile-show .mobile-copy{max-width:680px;margin:0 auto;text-align:center}
+  .mobile-show h3{font-family:var(--serif);font-weight:500;font-size:clamp(32px,3.6vw,48px);letter-spacing:-.025em;line-height:1.05;margin:16px 0 18px;color:#f7f2e6}
+  .mobile-show h3 em{font-style:italic;color:var(--gold-bright)}
+  .mobile-show p{color:#aab5ac;font-size:16.5px;line-height:1.62;margin:0 auto;max-width:600px}
+  .mobile-points{list-style:none;padding:0;margin:24px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;font-size:14.5px;color:#cfd6cf}
+  .mobile-points li{display:inline-flex;align-items:center;gap:8px}
+  .mobile-points li:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
+  .phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;max-width:960px;margin:56px auto 0;align-items:start}
+  .phone-card{margin:0;text-align:center}
+  .phone{border-radius:40px;padding:9px;background:linear-gradient(160deg,#223129,#0b110e);border:1px solid rgba(201,163,106,.35);box-shadow:0 45px 90px -35px rgba(0,0,0,.85), 0 0 0 1px rgba(255,255,255,.06);overflow:hidden}
+  .phone img{display:block;width:100%;height:auto;border-radius:32px}
+  .phone-card:nth-child(2){transform:translateY(26px)}
+  .phone-card figcaption{margin-top:18px;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:#a9b6ac;font-weight:600}
+  @media(max-width:820px){.mobile-show{margin-top:80px;padding-top:48px}.phones{grid-template-columns:1fr;max-width:320px;gap:40px;margin-top:44px}.phone-card:nth-child(2){transform:none}}
+  @media(max-width:720px){.compare{padding:84px 0}}
   footer{background:#080d0b;color:#8b978d;padding:64px 0 44px;font-size:14px;border-top:1px solid rgba(255,255,255,.06)}
   .foot{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
   .foot .brand b{color:#f4efe2}
@@ -411,8 +427,8 @@
         <div class="show-copy rv">
           <div class="num">01</div>
           <h3>Every space, organised.</h3>
-          <p>Multiple workspaces, collections that fold your boards into groups, members with roles, and recently viewed boards on the home page.</p>
-          <ul><li>Workspace switcher in the header</li><li>Collections with collapsible sections</li><li>Admin, Member, Observer and Guest</li></ul>
+          <p>A full-width workspace with no sidebar, multiple workspaces, collections that fold your boards into groups, members with roles, and recently viewed boards on the home page.</p>
+          <ul><li>Searchable board switcher in the top bar</li><li>Collections with collapsible sections</li><li>Admin, Member, Observer and Guest</li></ul>
         </div>
         <div class="show-shot rv-blur" style="--d:.1s">
           <div class="frame parallax" data-speed="0.06"><img src="img/home.png" alt="Kando workspace home grouped by collections" /></div>
@@ -440,6 +456,34 @@
         </div>
         <div class="show-shot rv-blur" style="--d:.1s">
           <div class="frame parallax" data-speed="0.06"><img src="img/calendar.png" alt="Calendar month view with cards on due dates" /></div>
+        </div>
+      </div>
+
+      <div class="mobile-show rv" id="mobile">
+        <div class="mobile-copy">
+          <p class="eyebrow">On your phone</p>
+          <h3>Small screen. <em>Same calm workspace.</em></h3>
+          <p>Kando 1.2.2 is rebuilt for phones: a compact top bar with the board switcher, one list at a time, filters in a bottom sheet and a bottom nav that stays out of the way.</p>
+          <ul class="mobile-points">
+            <li>Compact top bar and board switcher</li>
+            <li>Filters in a bottom sheet with chips</li>
+            <li>One-list board view with list tabs</li>
+            <li>Bottom nav that never covers cards</li>
+          </ul>
+        </div>
+        <div class="phones">
+          <figure class="phone-card">
+            <div class="phone"><img src="img/mobile-home.png" alt="Kando on a phone: boards home with compact top bar, single-column cards and bottom nav" loading="lazy" /></div>
+            <figcaption>Boards home</figcaption>
+          </figure>
+          <figure class="phone-card">
+            <div class="phone"><img src="img/mobile-board.png" alt="Kando on a phone: one-list board view with list tabs, filter and search, and bottom nav" loading="lazy" /></div>
+            <figcaption>One list at a time</figcaption>
+          </figure>
+          <figure class="phone-card">
+            <div class="phone"><img src="img/mobile-filter.png" alt="Kando on a phone: filters in a bottom sheet with chips and Reset and Apply buttons" loading="lazy" /></div>
+            <figcaption>Filters in a bottom sheet</figcaption>
+          </figure>
         </div>
       </div>
     </div>
