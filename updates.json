@@ -2,6 +2,98 @@
   "schemaVersion": 1,
   "releases": [
     {
+      "version": "1.2.7",
+      "date": "2026-12-19",
+      "title": "Windows updates that finish, a better calendar and full-width pages",
+      "summary": "Kando 1.2.7 fixes Windows auto-updates, upgrades the board calendar with Month, Week and Day views, moves plan and settings into your profile menu, adds cloud workspace creation, and gives pages the full width of wide screens.",
+      "changes": [
+        {
+          "heading": "Windows desktop updates",
+          "items": [
+            "The Windows updater installs the new version, opens Kando again in the same mode (local or cloud), and checks that the app reports the new version. If an update fails, Kando opens with a clear message and a download link.",
+            "The update window follows your light or dark theme, including the system theme, and changes with it while open.",
+            "The installer is a one-click per-user setup. It needs no Administrator rights and keeps your boards and data in %APPDATA%\\Kando.",
+            "Install Kando 1.2.7 by hand once. After that, updates install from inside the app."
+          ]
+        },
+        {
+          "heading": "Calendar",
+          "items": [
+            "The board calendar has Month, Week and Day views.",
+            "Filters work in the calendar, so you can focus on the cards you need.",
+            "Drag a card to another day to change its due date. Cards that span several days show across their dates."
+          ]
+        },
+        {
+          "heading": "Compact top bar and profile menu",
+          "items": [
+            "The top bar is more compact and leaves more room for your boards.",
+            "Plan & billing, Settings and Admin now live in your profile menu."
+          ]
+        },
+        {
+          "heading": "Readable page headers",
+          "items": [
+            "Page headers use stronger contrast and are easier to read, including the Dashboard header over board backgrounds.",
+            "The desktop header and pane bar are tighter."
+          ]
+        },
+        {
+          "heading": "Cloud workspaces",
+          "items": [
+            "You can create a new workspace in the cloud app. Kando saves the workspace on the server and opens it for you."
+          ]
+        },
+        {
+          "heading": "Full-width pages",
+          "items": [
+            "Pages use the full width of your window on wide screens, with even side padding from phones to large monitors.",
+            "Top bars and page content share the same left and right edges.",
+            "Only narrow things stay centered: dialogs, forms, short text and empty states."
+          ]
+        },
+        {
+          "heading": "More fixes",
+          "items": [
+            "Learn videos and links now load in the demo build, and the Learn section picker stays in view on phones.",
+            "Filter bars and toolbars wrap cleanly on phones and do not push board content off screen."
+          ]
+        }
+      ],
+      "downloads": {
+        "windows-amd64": {
+          "url": "https://github.com/Nom-nom-hub/kando/releases/download/v1.2.7/kando-1.2.7-windows-amd64.zip",
+          "sha256": "ee95de4e4cdab35ae329eb694ed19a66a489d2813d5a60d6c01f97fe2a0e6f8a",
+          "size": 9312159
+        },
+        "linux-amd64": {
+          "url": "https://github.com/Nom-nom-hub/kando/releases/download/v1.2.7/kando-1.2.7-linux-amd64.tar.gz",
+          "sha256": "d3bf273f95201d71571b637075fb8e8c5d7ac6f7bc7f179da5089d4e77e7edc8",
+          "size": 9187502
+        },
+        "linux-arm64": {
+          "url": "https://github.com/Nom-nom-hub/kando/releases/download/v1.2.7/kando-1.2.7-linux-arm64.tar.gz",
+          "sha256": "9cfb9568b054f8ea605d3c0575aa746a2fbe42bbefd93d97e980c5aaeabe333c",
+          "size": 8679843
+        },
+        "darwin-arm64": {
+          "url": "https://github.com/Nom-nom-hub/kando/releases/download/v1.2.7/kando-1.2.7-macos-arm64.tar.gz",
+          "sha256": "634a32683315210b02e7b1d676525c60d0f1175d98bbbf22bba6376645b5510f",
+          "size": 8920898
+        },
+        "darwin-amd64": {
+          "url": "https://github.com/Nom-nom-hub/kando/releases/download/v1.2.7/kando-1.2.7-macos-amd64.tar.gz",
+          "sha256": "a9aeb6a8522127b67407cb7ed7437b995c60da8b93c3dc5283854f1bca5b4799",
+          "size": 9280486
+        },
+        "windows-desktop": {
+          "url": "https://github.com/Nom-nom-hub/kando/releases/download/v1.2.7/Kando-Setup-1.2.7.exe",
+          "sha256": "52fdf42f36ca8e9d712182d975b542c905b349e13539d5e63501fa2298a6e6aa",
+          "size": 129149970
+        }
+      }
+    },
+    {
       "version": "1.2.6",
       "date": "2026-12-19",
       "title": "Webhooks, Slack, GitHub, push, CSV import and all 44 agent tools",
