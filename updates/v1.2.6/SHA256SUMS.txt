@@ -1,0 +1,5 @@
+e2f060ddfd4a792d9c963962c3fa1be8c86cb13d1c235caf991dd9f142ccff79  kando-1.2.6-linux-amd64.tar.gz
+c0aa2b9f3db245af1de5ab40cf9ef1df4d651fe411beaaba9341618ccedbc30a  kando-1.2.6-linux-arm64.tar.gz
+1a64faaa54e928d7c39a03fbeb04f357eeb02f79ada1dfb18e8c31bde23e1ad7  kando-1.2.6-macos-amd64.tar.gz
+079b2e8e85c68be3fcb046dbe8357cead98abe83781835249a97b351e476dcbd  kando-1.2.6-macos-arm64.tar.gz
+51fc1080e482a1332598acee7436fc1eefedf93e983798c1abf935d82df5bb67  kando-1.2.6-windows-amd64.zip

@@ -102,9 +102,7 @@ footer nav a:hover{color:var(--ink)}
       <h1>Every release,<br /><em>in the open.</em></h1>
       <p class="lead">What is new in Kando, what changed, and what it means for your team. No quiet edits. Every version gets an entry here.</p>
       <div class="hero-meta">
-        <span class="pill"><i></i>Latest: v1.2.5</span>
-        <span class="pill">Windows app: v1.2.5</span>
-        <span class="pill">Hosted: v1.2.3</span>
+        <span class="pill"><i></i>Latest: v1.2.6</span>
       </div>
     </div>
   </section>
@@ -113,7 +111,8 @@ footer nav a:hover{color:var(--ink)}
     <aside class="side" aria-label="Releases">
       <h5>Releases</h5>
       <div id="side-list">
-        <a href="#v1-2-5" class="active">v1.2.5 <span>Latest</span></a>
+        <a href="#v1-2-6" class="active">v1.2.6 <span>Latest</span></a>
+        <a href="#v1-2-5">v1.2.5</a>
         <a href="#v1-2-4">v1.2.4</a>
         <a href="#v1-2-3">v1.2.3</a>
         <a href="#v1-2-2">v1.2.2</a>
@@ -125,6 +124,61 @@ footer nav a:hover{color:var(--ink)}
     </aside>
 
     <div>
+      <article class="release" id="v1-2-6">
+        <div class="rel-head">
+          <span class="tag">1.2.6</span>
+          <span class="tag coral">Latest</span>
+          <span class="rel-date">December 19, 2026</span>
+        </div>
+        <h2>Webhooks, Slack, GitHub, push and all 44 agent tools</h2>
+        <p class="rel-sum">Kando 1.2.6 connects your boards to the other tools your team uses, imports cards from Jira, Asana and Linear, and gives AI agents a full set of tools to work with your boards. It also has a small CSV import fix.</p>
+        <div class="group">
+          <h3>Outbound webhooks</h3>
+          <ul class="items">
+            <li>Kando sends signed JSON POST requests when boards and cards change: card created, moved, updated, commented, assigned or due soon, and board created.</li>
+            <li>Every request carries an X-Kando-Signature header, an HMAC-SHA256 signature over the timestamp and the body, so your tool can check that the call really came from Kando.</li>
+            <li>You can send a test delivery from the Integrations page and see recent deliveries with their results.</li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>CSV import from Jira, Asana and Linear</h3>
+          <ul class="items">
+            <li>Import cards from a Jira, Asana or Linear CSV export into a new board.</li>
+            <li>Kando guesses the columns, lets you remap them, and shows a preview with a row-level error report before it creates anything.</li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>Slack and GitHub</h3>
+          <ul class="items">
+            <li>Connect a Slack incoming webhook to post board activity: new, moved, assigned, commented and due-soon cards.</li>
+            <li>The /kando slash command creates a card from Slack without leaving the conversation.</li>
+            <li>Link a GitHub repository to a board. Pull requests and commits that mention a card are shown on that card.</li>
+            <li>Opening a pull request moves matching cards to a review list when one exists. Merging moves them to a done list.</li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>Browser push and single sign-on</h3>
+          <ul class="items">
+            <li>Turn on browser notifications on each device for mentions, assignments and due-soon alerts. This uses Web Push with VAPID keys.</li>
+            <li>Self-hosted servers can use an OpenID Connect provider for sign-in. Set the OIDC settings and a sign-in button appears on the login screen.</li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>All 44 agent tools</h3>
+          <ul class="items">
+            <li>The kando mcp server now has 44 tools for AI agents such as Claude Code, Codex, Cursor and Freebuff.</li>
+            <li>Agents can read workspace and member details, manage boards, lists, cards, labels, comments and checklists, search cards, and read your inbox and due cards.</li>
+            <li>Every tool uses your workspace token and role. A viewer token can read and search, but cannot make changes.</li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>Fix</h3>
+          <ul class="items">
+            <li>After a CSV import, the confirmation now says “from CSV” instead of “from Trello”. Trello imports still say “from Trello”.</li>
+          </ul>
+        </div>
+      </article>
+
       <article class="release" id="v1-2-5">
         <div class="rel-head">
           <span class="tag">1.2.5</span>
@@ -166,7 +220,6 @@ footer nav a:hover{color:var(--ink)}
       <article class="release" id="v1-2-3">
         <div class="rel-head">
           <span class="tag">1.2.3</span>
-          <span class="tag mint">Latest</span>
           <span class="rel-date">December 19, 2026</span>
         </div>
         <h2>Learn Kando, a cleaner UI, the Windows desktop app and unlimited free self-hosting</h2>

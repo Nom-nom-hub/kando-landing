@@ -2,6 +2,90 @@
   "schemaVersion": 1,
   "releases": [
     {
+      "version": "1.2.6",
+      "date": "2026-12-19",
+      "title": "Webhooks, Slack, GitHub, push, CSV import and all 44 agent tools",
+      "summary": "Kando 1.2.6 connects boards to the tools your team uses, imports cards from Jira, Asana and Linear, and gives AI agents a full set of tools to work with your boards. It also fixes the CSV import confirmation.",
+      "changes": [
+        {
+          "heading": "Outbound webhooks",
+          "items": [
+            "Signed JSON POST requests when boards and cards change: card created, moved, updated, commented, assigned or due soon, and board created.",
+            "Every request carries an X-Kando-Signature HMAC-SHA256 signature over the timestamp and body.",
+            "Send a test delivery from the Integrations page and see recent deliveries with their results."
+          ]
+        },
+        {
+          "heading": "CSV import from Jira, Asana and Linear",
+          "items": [
+            "Import cards from a Jira, Asana or Linear CSV export into a new board.",
+            "Kando guesses the columns, lets you remap them, and shows a preview with a row-level error report before it creates anything."
+          ]
+        },
+        {
+          "heading": "Slack and GitHub",
+          "items": [
+            "A Slack incoming webhook posts board activity, and the /kando slash command creates a card from Slack.",
+            "Link a GitHub repository to a board: pull requests and commits that mention a card show on that card.",
+            "Opening a pull request moves matching cards to a review list when one exists; merging moves them to a done list."
+          ]
+        },
+        {
+          "heading": "Browser push and single sign-on",
+          "items": [
+            "Browser notifications on each device for mentions, assignments and due-soon alerts, using Web Push with VAPID.",
+            "Self-hosted servers can use an OpenID Connect provider for sign-in."
+          ]
+        },
+        {
+          "heading": "All 44 agent tools",
+          "items": [
+            "The kando mcp server now has 44 tools for AI agents such as Claude Code, Codex, Cursor and Freebuff.",
+            "Agents can read workspace and member details, manage boards, lists, cards, labels, comments and checklists, search cards, and read your inbox and due cards.",
+            "Every tool uses your workspace token and role: a viewer token can read and search, but cannot make changes."
+          ]
+        },
+        {
+          "heading": "Fix",
+          "items": [
+            "After a CSV import, the confirmation now says from CSV instead of from Trello. Trello imports still say from Trello."
+          ]
+        }
+      ],
+      "downloads": {
+        "windows-amd64": {
+          "url": "https://nom-nom-hub.github.io/kando-landing/updates/v1.2.6/kando-1.2.6-windows-amd64.zip",
+          "sha256": "51fc1080e482a1332598acee7436fc1eefedf93e983798c1abf935d82df5bb67",
+          "size": 9299518
+        },
+        "linux-amd64": {
+          "url": "https://nom-nom-hub.github.io/kando-landing/updates/v1.2.6/kando-1.2.6-linux-amd64.tar.gz",
+          "sha256": "e2f060ddfd4a792d9c963962c3fa1be8c86cb13d1c235caf991dd9f142ccff79",
+          "size": 9175568
+        },
+        "linux-arm64": {
+          "url": "https://nom-nom-hub.github.io/kando-landing/updates/v1.2.6/kando-1.2.6-linux-arm64.tar.gz",
+          "sha256": "c0aa2b9f3db245af1de5ab40cf9ef1df4d651fe411beaaba9341618ccedbc30a",
+          "size": 8669402
+        },
+        "darwin-arm64": {
+          "url": "https://nom-nom-hub.github.io/kando-landing/updates/v1.2.6/kando-1.2.6-macos-arm64.tar.gz",
+          "sha256": "079b2e8e85c68be3fcb046dbe8357cead98abe83781835249a97b351e476dcbd",
+          "size": 8906241
+        },
+        "darwin-amd64": {
+          "url": "https://nom-nom-hub.github.io/kando-landing/updates/v1.2.6/kando-1.2.6-macos-amd64.tar.gz",
+          "sha256": "1a64faaa54e928d7c39a03fbeb04f357eeb02f79ada1dfb18e8c31bde23e1ad7",
+          "size": 9267142
+        },
+        "windows-desktop": {
+          "url": "https://github.com/Nom-nom-hub/kando/releases/download/v1.2.6/Kando-Setup-1.2.6.exe",
+          "sha256": "0bd600e0e4a4908e258093cf4e7a55c67171337e666826c9a392be243fbbed72",
+          "size": 129195970
+        }
+      }
+    },
+    {
       "version": "1.2.3",
       "date": "2026-12-19",
       "title": "Learn Kando, a cleaner UI, the Windows desktop app and unlimited free self-hosting",
