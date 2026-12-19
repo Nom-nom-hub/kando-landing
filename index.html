@@ -276,6 +276,12 @@
   .wait .ok{margin-top:12px;font-size:14px;color:var(--green);font-weight:600;opacity:0;transform:translateY(-4px);transition:opacity .4s,transform .4s;min-height:20px}
   .wait .ok.show{opacity:1;transform:none}
   .wait .fineprint{margin-top:10px;font-size:12.5px;color:var(--muted)}
+  .wait .field{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+  .wait .field label{margin-bottom:0}
+  .wait .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .wait .row .field{margin-top:0}
+  .wait .ok.err{color:var(--coral)}
+  @media(max-width:560px){.wait .row{grid-template-columns:1fr}}
   @media(max-width:900px){.wait{grid-template-columns:1fr;gap:30px}}
   footer{background:var(--ink);color:var(--paper);padding:64px 0 34px;margin-top:clamp(84px,11vw,140px)}
   .foot{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
@@ -703,14 +709,30 @@
         <div>
           <p class="eyebrow">Early access</p>
           <h2 style="margin-top:16px">Be first when<br />Kando opens.</h2>
-          <p class="sub">Hosted sign-up with a free plan is coming. Leave your email and we will tell you the day it opens. No spam, one email at launch.</p>
+          <p class="sub">Kando hosted opens to a small number of teams first. Request a workspace now and we will email you the moment it is ready. The free plan covers up to 3 active people.</p>
         </div>
         <form id="wait-form" novalidate>
-          <label for="wait-email">Email address</label>
-          <input id="wait-email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required />
-          <button class="btn btn-coral" type="submit">Join the waitlist</button>
+          <div class="row">
+            <div class="field">
+              <label for="wait-name">Your name</label>
+              <input id="wait-name" name="name" type="text" placeholder="Alex Rivera" autocomplete="name" required />
+            </div>
+            <div class="field">
+              <label for="wait-workspace">Workspace name</label>
+              <input id="wait-workspace" name="workspace" type="text" placeholder="Studio North" autocomplete="organization" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="wait-email">Work email</label>
+            <input id="wait-email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required />
+          </div>
+          <div class="field">
+            <label for="wait-password">Choose a password</label>
+            <input id="wait-password" name="password" type="password" placeholder="At least 8 characters" autocomplete="new-password" required minlength="8" />
+          </div>
+          <button class="btn btn-coral" type="submit">Request early access</button>
           <div class="ok" id="wait-ok" role="status"></div>
-          <p class="fineprint">We only use this email to tell you when Kando opens.</p>
+          <p class="fineprint">Free plan for up to 3 active people. We only use this email to tell you when your workspace is ready.</p>
         </form>
       </div>
     </div>
@@ -832,30 +854,51 @@
   }
 
   var form = document.getElementById('wait-form');
-  var input = document.getElementById('wait-email');
-  var ok = document.getElementById('wait-ok');
-  form.addEventListener('submit', function(ev){
-    ev.preventDefault();
-    var email = input.value.trim().toLowerCase();
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
-      ok.textContent = 'Please enter a valid email address.';
+  if (form) {
+    var ok = document.getElementById('wait-ok');
+    function say(msg, err){
+      ok.textContent = msg;
+      ok.classList.toggle('err', !!err);
       ok.classList.add('show');
-      input.focus();
-      return;
     }
-    try {
-      var list = JSON.parse(localStorage.getItem('kando_waitlist') || '[]');
-      if (list.indexOf(email) === -1) list.push(email);
-      localStorage.setItem('kando_waitlist', JSON.stringify(list));
-    } catch (e) {}
-    ok.textContent = 'You are on the list. We will email you the day Kando opens.';
-    ok.classList.add('show');
-    var btn = form.querySelector('button');
-    btn.textContent = 'On the list';
-    btn.disabled = true;
-    btn.style.opacity = '.7';
-    input.disabled = true;
-  });
+    form.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      var name = document.getElementById('wait-name').value.trim();
+      var workspace = document.getElementById('wait-workspace').value.trim();
+      var email = document.getElementById('wait-email').value.trim().toLowerCase();
+      var password = document.getElementById('wait-password').value;
+      if (name.length < 2) { say('Please enter your name.', true); return; }
+      if (workspace.length < 2) { say('Please enter a workspace name.', true); return; }
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { say('Please enter a valid email address.', true); return; }
+      if (password.length < 8) { say('Use at least 8 characters for the password.', true); return; }
+      var btn = form.querySelector('button');
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+      say('', false); ok.classList.remove('show');
+      fetch('https://kando.here/api/auth/signup', {
+        method: 'POST',
+        headers: {'content-type': 'application/json'},
+        body: JSON.stringify({displayName: name, workspaceName: workspace, email: email, password: password})
+      }).then(function(res){
+        return res.json().catch(function(){ return {}; }).then(function(data){ return {res: res, data: data}; });
+      }).then(function(out){
+        if (out.res.ok || out.res.status === 202) {
+          say('Request received. We will email ' + email + ' when your workspace is ready.');
+          btn.textContent = 'Request sent';
+          btn.style.opacity = '.7';
+          form.querySelectorAll('input').forEach(function(el){ el.disabled = true; });
+        } else {
+          say(out.data && out.data.error ? out.data.error : 'Something went wrong. Please try again.', true);
+          btn.disabled = false;
+          btn.textContent = 'Request early access';
+        }
+      }).catch(function(){
+        say('Could not reach Kando. Check your connection and try again.', true);
+        btn.disabled = false;
+        btn.textContent = 'Request early access';
+      });
+    });
+  }
 })();
 </script>
 </body>
