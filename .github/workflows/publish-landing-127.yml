@@ -1,0 +1,27 @@
+name: Publish landing 1.2.7 changelog
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: contains(github.event.head_commit.message, 'LAND127-849FCA')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply landing release notes
+        run: |
+          set -euxo pipefail
+          gzip -dc .github/landing-127.patch.gz > /tmp/landing.patch
+          git apply --binary /tmp/landing.patch
+          git config user.name "Teck"
+          git config user.email "ftwenty903@gmail.com"
+          git add -A
+          git commit -m "Update updates.json and changelog for Kando 1.2.7"
+          git push origin HEAD:main
