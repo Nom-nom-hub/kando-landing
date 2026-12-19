@@ -82,6 +82,9 @@
   .btn-line:hover{background:var(--cream);border-color:var(--ink)}
   .btn-gold{background:linear-gradient(135deg,#efd5a6,var(--gold));color:#1c1610;box-shadow:0 14px 30px -16px rgba(201,163,106,.8),inset 0 1px 0 rgba(255,255,255,.5)}
   .btn-sm{padding:12px 20px;font-size:13.5px}
+  .ph-badge{display:inline-flex;margin-top:18px;border-radius:12px;line-height:0;transition:transform .3s var(--ease);position:relative;z-index:2}
+  .ph-badge:hover{transform:translateY(-2px)}
+  .ph-badge img{display:block;width:250px;height:54px}
   .hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:150px 0 70px;overflow:hidden;isolation:isolate;background:var(--paper)}
   .hero-bg{position:absolute;inset:0;z-index:-3;background:radial-gradient(900px 600px at 82% 6%,rgba(184,74,44,.13),transparent 62%),radial-gradient(900px 680px at 6% 34%,rgba(39,99,74,.13),transparent 62%),radial-gradient(760px 520px at 60% 96%,rgba(201,163,106,.22),transparent 62%),linear-gradient(#f7f2e8,var(--paper))}
   .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;z-index:-2;will-change:transform}
@@ -342,9 +345,10 @@
           </div>
           <div class="hero-note rv" style="--d:.2s">
             <span>Free plan for up to 3 people</span>
-            <span><a href="https://github.com/Nom-nom-hub/kando/releases/download/v1.2.3/Kando-Setup-1.2.5.exe" style="text-decoration:underline;text-underline-offset:3px">Download for Windows</a></span>
+            <span><a href="https://github.com/Nom-nom-hub/kando/releases/download/v1.2.5/Kando-Setup-1.2.5.exe" style="text-decoration:underline;text-underline-offset:3px">Download for Windows</a></span>
             <span>Your boards never leave your machine</span>
           </div>
+          <a class="ph-badge rv" style="--d:.25s" href="https://www.producthunt.com/products/kando-3?utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-kando-4" target="_blank" rel="noopener noreferrer"><img alt="Kando - The project board you own, not rent. | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1370799&amp;theme=light&amp;t=1797663412624" loading="lazy"></a>
         </div>
       </div>
       <div class="stage rv-blur" style="--d:.35s" id="stage">
@@ -557,7 +561,7 @@
           <span class="badge">Windows 10 and 11</span>
           <h3>A real Windows app.</h3>
           <p>Its own window, tray icon and start on sign-in. Your boards stay in your user folder and keep working offline. Download the installer straight from GitHub, like any other Windows app.</p>
-          <a class="btn btn-ink" href="https://github.com/Nom-nom-hub/kando/releases/download/v1.2.3/Kando-Setup-1.2.5.exe" style="margin-bottom:12px">Download for Windows</a>
+          <a class="btn btn-ink" href="https://github.com/Nom-nom-hub/kando/releases/download/v1.2.5/Kando-Setup-1.2.5.exe" style="margin-bottom:12px">Download for Windows</a>
           <p class="fineprint" style="margin-bottom:12px">Kando-Setup-1.2.5.exe, 129 MB. Windows 10 and 11. First open asks: "Use Kando on this PC" or "Sign in to Kando cloud". It updates itself when a new version is out. If Windows shows a SmartScreen warning, it is because the installer is not code-signed yet: click More info, then Run anyway.</p>
           <a class="link" href="https://github.com/Nom-nom-hub/kando/releases" target="_blank" rel="noopener">All releases on GitHub &rarr;</a>
         </article>
