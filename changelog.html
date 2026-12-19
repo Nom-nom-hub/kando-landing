@@ -5,134 +5,106 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Changelog — Kando</title>
 <meta name="description" content="Every Kando release in the open. What is new, what changed, and what it means for your team." />
-<meta name="theme-color" content="#0c1310" />
+<meta name="theme-color" content="#f4efe5" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add('js');</script>
 <style>
-  :root{--ink:#0c1310;--ink-soft:#2f3b34;--muted:#68736b;--paper:#f5f0e6;--cream:#fbf8f2;--line:rgba(12,19,16,.12);--gold:#c9a36a;--gold-bright:#e6c890;--mint:#8fd8b0;--green:#27634a;--radius:22px;--serif:"Fraunces", Georgia, "Times New Roman", serif;--sans:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;--ease:cubic-bezier(.16,1,.3,1)}
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-  body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:17px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-  ::selection{background:var(--gold);color:#0c1310}
-  a{color:inherit}
-  .wrap{width:min(1140px, calc(100% - 48px));margin:0 auto}
-  @media(max-width:720px){.wrap{width:calc(100% - 36px)}}
-  h1,h2,h3,h4{font-family:var(--serif);font-weight:500;letter-spacing:-.025em;line-height:1.06;margin:0}
-  p{margin:0}
-  .eyebrow{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:800;color:var(--gold)}
-  #progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-bright));z-index:100;transition:width .1s linear}
-  .js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease), transform .9s var(--ease);transition-delay:var(--d,0s)}
-  .js .rv.in{opacity:1;transform:none}
-  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.js .rv{opacity:1!important;transform:none!important;transition:none!important}.aurora{animation:none!important}}
-  header.nav{position:fixed;top:0;left:0;right:0;z-index:90;background:rgba(12,19,16,.72);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border-bottom:1px solid rgba(255,255,255,.07);transition:height .4s var(--ease)}
-  header.nav .nav-in{display:flex;align-items:center;justify-content:space-between;height:76px}
-  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-  .mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#22312a,#0c1310);border:1px solid rgba(201,163,106,.5);color:var(--gold-bright);display:grid;place-items:center;font-family:var(--serif);font-size:20px;font-weight:600;box-shadow:0 6px 20px -8px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.1)}
-  .brand b{font-family:var(--serif);font-size:23px;font-weight:500;letter-spacing:.01em}
-  .nav-links{display:flex;gap:34px;font-size:14.5px;font-weight:600;color:#d7d2c4}
-  .nav-links a{text-decoration:none;opacity:.72;transition:opacity .25s;position:relative}
-  .nav-links a:after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:1px;background:var(--gold);transition:right .35s var(--ease)}
-  .nav-links a:hover{opacity:1}
-  .nav-links a:hover:after,.nav-links a.active:after{right:0}
-  .nav-links a.active{opacity:1;color:var(--gold-bright)}
-  @media(max-width:860px){.nav-links{display:none}}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 24px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;border:1px solid transparent;cursor:pointer;position:relative;overflow:hidden;transition:transform .35s var(--ease), box-shadow .35s var(--ease);white-space:nowrap}
-  .btn:hover{transform:translateY(-2px)}
-  .btn-gold{background:linear-gradient(135deg,#e6c890,#c9a36a);color:#141c17;box-shadow:0 14px 34px -14px rgba(201,163,106,.7), inset 0 1px 0 rgba(255,255,255,.45)}
-  .btn-outline{border-color:rgba(12,19,16,.22);color:var(--ink);background:transparent}
-  .hero{position:relative;padding:170px 0 70px;overflow:hidden;background:radial-gradient(1200px 520px at 18% 0%, rgba(39,99,74,.35), transparent 62%),radial-gradient(900px 480px at 88% 12%, rgba(201,163,106,.16), transparent 60%),var(--ink)}
-  .hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);background-size:64px 64px;mask-image:radial-gradient(closest-side at 50% 30%, #000, transparent);pointer-events:none}
-  .aurora{position:absolute;border-radius:50%;filter:blur(80px);opacity:.35;pointer-events:none;animation:drift 18s ease-in-out infinite alternate}
-  .a1{width:420px;height:420px;background:#27634a;top:-140px;left:-80px}
-  .a2{width:340px;height:340px;background:#c9a36a;top:40px;right:-100px;animation-delay:-6s}
-  @keyframes drift{to{transform:translate3d(40px,30px,0) scale(1.08)}}
-  .hero .wrap{position:relative}
-  .hero h1{font-size:clamp(46px,7vw,92px);line-height:.98;margin:22px 0 26px;max-width:900px}
-  .hero h1 em{font-style:italic;color:var(--gold-bright)}
-  .hero .lead{font-size:clamp(17px,1.7vw,21px);line-height:1.6;opacity:.78;max-width:620px}
-  .hero-meta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
-  .pill{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);font-size:12.5px;font-weight:700;letter-spacing:.04em;color:#d7d2c4}
-  .pill i{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(143,216,176,.15)}
-  .layout{display:grid;grid-template-columns:230px 1fr;gap:56px;align-items:start;padding:20px 0 110px}
-  @media(max-width:900px){.layout{grid-template-columns:1fr;gap:32px}}
-  .side{position:sticky;top:110px}
-  @media(max-width:900px){.side{position:static;display:flex;gap:10px;flex-wrap:wrap}}
-  .side h5{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8b978d;font-weight:800;margin:0 0 14px}
-  @media(max-width:900px){.side h5{display:none}}
-  .side a{display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;padding:11px 14px;border-radius:12px;border:1px solid transparent;color:#c9d0c9;font-size:14px;font-weight:600;transition:background .25s, border-color .25s, color .25s}
-  .side a span{font-size:12px;color:#7d8a81;font-weight:600}
-  .side a:hover{background:rgba(255,255,255,.04);color:#fff}
-  .side a.active{background:rgba(201,163,106,.1);border-color:rgba(201,163,106,.35);color:var(--gold-bright)}
-  .side a.active span{color:var(--gold)}
-  .side-note{margin-top:22px;padding:16px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);font-size:13px;line-height:1.55;color:#a7b2a9}
-  @media(max-width:900px){.side-note{display:none}}
-  .release{padding:38px 40px 44px;border-radius:26px;border:1px solid rgba(255,255,255,.09);background:linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.015));position:relative;overflow:hidden;margin-bottom:34px}
-  @media(max-width:640px){.release{padding:28px 22px 32px;border-radius:20px}}
-  .release:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--gold-bright),var(--gold),transparent)}
-  .rel-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-  .tag{display:inline-flex;align-items:center;padding:5px 12px;border-radius:999px;background:rgba(201,163,106,.14);border:1px solid rgba(201,163,106,.45);color:var(--gold-bright);font-size:12.5px;font-weight:800;letter-spacing:.04em}
-  .tag.mint{background:rgba(143,216,176,.1);border-color:rgba(143,216,176,.4);color:var(--mint)}
-  .rel-date{font-size:13px;color:#8b978d;font-weight:600}
-  .release h2{font-size:clamp(30px,4vw,44px);margin-bottom:14px}
-  .rel-sum{font-size:17px;line-height:1.65;color:#c3ccc4;max-width:720px;margin-bottom:30px}
-  .group{padding-top:26px;margin-top:26px;border-top:1px solid rgba(255,255,255,.08)}
-  .group:first-of-type{border-top:0;padding-top:0;margin-top:0}
-  .group h3{display:flex;align-items:center;gap:12px;font-family:var(--sans);font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:800;color:var(--gold);margin-bottom:16px}
-  .group h3:before{content:"";width:18px;height:1px;background:var(--gold)}
-  .items{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 34px}
-  @media(max-width:720px){.items{grid-template-columns:1fr}}
-  .items li{position:relative;padding-left:20px;font-size:15px;line-height:1.55;color:#d0d8d1}
-  .items li:before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--gold);opacity:.8}
-  .items li b{color:#fff;font-weight:700}
-  .items li.wide{grid-column:1/-1}
-  .callout{display:flex;gap:16px;align-items:flex-start;padding:22px 24px;border-radius:18px;margin-top:34px;border:1px solid rgba(143,216,176,.28);background:linear-gradient(135deg, rgba(39,99,74,.25), rgba(39,99,74,.08))}
-  .callout .dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--mint);margin-top:8px;box-shadow:0 0 0 5px rgba(143,216,176,.14)}
-  .callout b{display:block;color:#fff;font-weight:700;margin-bottom:4px}
-  .callout p{font-size:14.5px;line-height:1.6;color:#b9c6bc;max-width:720px}
-  .end-cta{text-align:center;padding:20px 0 0}
-  .end-cta h3{font-size:clamp(28px,4vw,42px);margin-bottom:14px}
-  .end-cta p{color:#a7b2a9;font-size:16px;max-width:520px;margin:0 auto 26px}
-  .end-cta .btn-outline{border-color:rgba(255,255,255,.22);color:var(--paper)}
-  footer{background:#080d0b;color:#8b978d;padding:64px 0 44px;font-size:14px;border-top:1px solid rgba(255,255,255,.06)}
-  .foot{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
-  .foot .brand b{color:#f4efe2}
-  .foot nav{display:flex;gap:28px;flex-wrap:wrap}
-  .foot nav a{text-decoration:none;color:#a7b2a9;transition:color .25s}
-  .foot nav a:hover{color:var(--gold-bright)}
-  .foot-base{margin-top:38px;padding-top:26px;border-top:1px solid rgba(255,255,255,.06);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12.5px;color:#6f7b72}
-  .js .release.rv{opacity:0;transform:translateY(26px)}
-  .js .release.rv.in{opacity:1;transform:none}
+:root{--ink:#1b221d;--soft:#3f4a44;--muted:#5e6862;--paper:#f4efe5;--card:#fdfbf7;--line:rgba(27,34,29,.12);--line-2:rgba(27,34,29,.08);--coral:#b8412a;--coral-soft:#f8ece7;--green:#27634a;--serif:"Fraunces",Georgia,serif;--sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+.wrap{width:min(1140px,calc(100% - 48px));margin:0 auto}
+@media(max-width:720px){.wrap{width:calc(100% - 36px)}}
+header.nav{position:sticky;top:0;z-index:50;background:rgba(244,239,229,.86);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+.brand .k{width:38px;height:38px;border-radius:11px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-family:var(--serif);font-size:21px;font-weight:600;position:relative}
+.brand .k:after{content:"";position:absolute;right:8px;bottom:8px;width:5px;height:5px;border-radius:50%;background:var(--coral)}
+.brand b{font-family:var(--serif);font-size:23px;font-weight:500}
+.nav-links{display:flex;gap:26px;font-size:14px;font-weight:600;color:var(--soft)}
+.nav-links a{text-decoration:none;opacity:.8}
+.nav-links a:hover,.nav-links a.active{opacity:1;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;font-weight:700;text-decoration:none;font-size:14px;padding:11px 20px;transition:transform .25s,background .25s,color .25s}
+.btn:hover{transform:translateY(-1px)}
+.btn-coral{background:var(--coral);color:#fff}
+.btn-line{border:1px solid var(--line);background:var(--card);color:var(--ink)}
+@media(max-width:900px){.nav-links{display:none}}
+.hero{padding:78px 0 40px;position:relative}
+.eyebrow{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:800;color:var(--coral);margin:0 0 16px}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(46px,7vw,82px);line-height:1.02;letter-spacing:-.035em;margin:0 0 22px}
+h1 em{font-style:italic;color:var(--coral)}
+.lead{font-size:19px;color:var(--soft);max-width:58ch;margin:0 0 26px;line-height:1.65}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--soft);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 15px}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--coral)}
+.layout{display:grid;grid-template-columns:200px minmax(0,1fr);gap:48px;align-items:start;padding:28px 0 80px}
+.side{position:sticky;top:100px}
+.side h5{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;font-weight:800}
+.side a{display:flex;align-items:center;justify-content:space-between;gap:8px;text-decoration:none;font-size:14px;font-weight:700;color:var(--soft);padding:7px 12px;border-radius:10px;border-left:2px solid transparent}
+.side a:hover{color:var(--ink);background:rgba(27,34,29,.04)}
+.side a.active{color:var(--ink);background:var(--card);border-left-color:var(--coral)}
+.side a span{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--coral)}
+.release{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:38px clamp(22px,4vw,48px);margin:0 0 26px;box-shadow:0 34px 70px -52px rgba(27,34,29,.4);scroll-margin-top:96px}
+.rel-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:16px}
+.tag{font-size:12px;font-weight:800;letter-spacing:.04em;border-radius:999px;padding:4px 12px;background:var(--ink);color:var(--paper)}
+.tag.mint{background:#e3f0e8;color:var(--green)}
+.tag.coral{background:var(--coral);color:#fff}
+.rel-date{margin-left:auto;font-size:13px;font-weight:600;color:var(--muted)}
+.release h2{font-family:var(--serif);font-weight:500;font-size:clamp(27px,3.2vw,38px);line-height:1.12;letter-spacing:-.025em;margin:0 0 14px}
+.rel-sum{font-size:17.5px;color:var(--soft);line-height:1.68;margin:0 0 8px}
+.group{margin-top:30px}
+.group h3{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--coral);margin:0 0 12px}
+.items{list-style:none;margin:0;padding:0}
+.items li{position:relative;padding:0 0 0 22px;margin:0 0 11px;font-size:15.5px;line-height:1.65;color:var(--soft)}
+.items li:before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--coral);opacity:.75}
+.items li b{color:var(--ink)}
+.callout{display:flex;gap:14px;align-items:flex-start;margin-top:26px;background:var(--coral-soft);border-left:3px solid var(--coral);border-radius:12px;padding:16px 18px;font-size:15px;line-height:1.6;color:var(--soft)}
+.callout .dot{display:none}
+.callout b{color:var(--ink);margin-right:4px}
+.end-cta{background:var(--ink);color:var(--paper);border-radius:26px;padding:40px clamp(22px,4vw,48px);margin:8px 0 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.end-cta h3{font-family:var(--serif);font-weight:500;font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:0 0 8px;width:100%;color:var(--paper)}
+.end-cta p{margin:0;color:rgba(244,239,229,.72);max-width:52ch;font-size:15.5px}
+.end-cta .btn{background:var(--coral);color:#fff;padding:14px 24px}
+footer{border-top:1px solid var(--line);padding:34px 0 44px;font-size:14px;color:var(--muted)}
+footer .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+footer .brand b{color:var(--ink);font-size:21px}
+footer .brand .k{width:32px;height:32px;font-size:17px;border-radius:9px}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+footer nav a{text-decoration:none;color:var(--soft);font-weight:600}
+footer nav a:hover{color:var(--ink)}
+.foot-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;padding-top:16px;border-top:1px solid var(--line-2);font-size:13.5px}
+@media(max-width:900px){.layout{grid-template-columns:1fr;gap:20px;padding-top:14px}.side{position:static;display:flex;flex-wrap:wrap;align-items:center;gap:6px;top:auto}.side h5{width:100%;margin-bottom:4px}.side a{border-left:0;border:1px solid var(--line);background:var(--card);padding:6px 12px}.side a.active{border-color:var(--coral)}.side a span{display:none}}
+@media(max-width:560px){.hero{padding:52px 0 26px}.release{padding:28px 20px;border-radius:20px}.rel-date{margin-left:0;width:100%}.end-cta{padding:30px 22px}}
 </style>
 </head>
 <body>
-<div id="progress"></div>
 <header class="nav" id="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="index.html" aria-label="Kando home"><div class="mark">K</div><b>Kando</b></a>
+    <a class="brand" href="/" aria-label="Kando home"><span class="k">K</span><b>Kando</b></a>
     <nav class="nav-links" aria-label="Main">
-      <a href="index.html#why">Why Kando</a>
-      <a href="index.html#features">Features</a>
-      <a href="index.html#inside">Inside</a>
-      <a href="index.html#compare">Compare</a>
-      <a href="index.html#pricing">Pricing</a>
+      <a href="/#why">Why Kando</a>
+      <a href="/#features">Features</a>
+      <a href="/#inside">Inside</a>
+      <a href="/#compare">Compare</a>
+      <a href="/#pricing">Pricing</a>
       <a href="changelog.html" class="active" aria-current="page">Changelog</a>
     </nav>
-    <a class="btn btn-gold" href="index.html#waitlist">Join the waitlist</a>
+    <a class="btn btn-coral" href="https://app.kando.here">Get started</a>
   </div>
 </header>
 
 <main>
   <section class="hero">
-    <div class="aurora a1"></div><div class="aurora a2"></div>
     <div class="wrap">
-      <span class="eyebrow">Changelog</span>
-      <h1>Every release,<br><em>in the open.</em></h1>
+      <p class="eyebrow">Changelog</p>
+      <h1>Every release,<br /><em>in the open.</em></h1>
       <p class="lead">What is new in Kando, what changed, and what it means for your team. No quiet edits. Every version gets an entry here.</p>
       <div class="hero-meta">
-        <span class="pill"><i></i> Latest: v1.2.3</span>
-        <span class="pill">December 2026</span>
+        <span class="pill"><i></i>Latest: v1.2.5</span>
+        <span class="pill">Windows app: v1.2.5</span>
+        <span class="pill">Hosted: v1.2.3</span>
       </div>
     </div>
   </section>
@@ -141,7 +113,9 @@
     <aside class="side" aria-label="Releases">
       <h5>Releases</h5>
       <div id="side-list">
-        <a href="#v1-2-3" class="active">v1.2.3 <span>Latest</span></a>
+        <a href="#v1-2-5" class="active">v1.2.5 <span>Latest</span></a>
+        <a href="#v1-2-4">v1.2.4</a>
+        <a href="#v1-2-3">v1.2.3</a>
         <a href="#v1-2-2">v1.2.2</a>
         <a href="#v1-2-1">v1.2.1</a>
         <a href="#v1-2-0">v1.2.0</a>
@@ -151,7 +125,45 @@
     </aside>
 
     <div>
-      <article class="release rv in" id="v1-2-3">
+      <article class="release" id="v1-2-5">
+        <div class="rel-head">
+          <span class="tag">1.2.5</span>
+          <span class="tag coral">Latest</span>
+          <span class="rel-date">December 19, 2026</span>
+        </div>
+        <h2>The Windows app now updates itself</h2>
+        <p class="rel-sum">Kando 1.2.5 adds self-update to the Windows desktop app. It checks for a new version shortly after opening and every 6 hours, shows what changed, and installs only when you say so.</p>
+        <div class="group">
+          <h3>Self-update on Windows</h3>
+          <ul class="items">
+            <li>Kando checks the public update feed at kando.here, and falls back to the latest GitHub release if the feed has no desktop entry.</li>
+            <li>A new version opens a small notice with the version, what changed, and two choices: Update now or Later. Later hides that version until a newer one comes out.</li>
+            <li>Update now downloads the installer, checks its SHA256 hash, and refuses to run it if the hash does not match.</li>
+            <li>After the hash checks out, Kando closes, installs the update quietly, and reopens in the same mode: local stays local, cloud stays cloud. Your boards in %APPDATA%\Kando are not touched.</li>
+            <li>The notice works in both modes, including over Kando cloud, without injecting anything into the cloud page.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="release" id="v1-2-4">
+        <div class="rel-head">
+          <span class="tag">1.2.4</span>
+          <span class="rel-date">December 19, 2026</span>
+        </div>
+        <h2>The Windows app now signs in to Kando cloud</h2>
+        <p class="rel-sum">Kando 1.2.4 gives the desktop app a start screen: use Kando on this PC, or sign in to Kando cloud. Pick once and the app remembers.</p>
+        <div class="group">
+          <h3>Local or cloud, your choice</h3>
+          <ul class="items">
+            <li>First open shows two plain choices: <b>Use Kando on this PC</b> keeps boards in your user folder with no account, and <b>Sign in to Kando cloud</b> opens app.kando.here in the same window, signed in as you.</li>
+            <li>Your choice is remembered. Later launches go straight to local or cloud, including when Kando starts on sign-in.</li>
+            <li>The tray menu can switch between <b>Use this PC (local)</b> and <b>Sign in to Kando cloud</b> at any time.</li>
+            <li>If the PC is offline in cloud mode, Kando shows a simple offline screen with Retry and never falls back to the local workspace.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="release" id="v1-2-3">
         <div class="rel-head">
           <span class="tag">1.2.3</span>
           <span class="tag mint">Latest</span>
@@ -219,7 +231,7 @@
         </div>
       </article>
 
-      <article class="release rv in" id="v1-2-2">
+      <article class="release" id="v1-2-2">
         <div class="rel-head">
           <span class="tag">1.2.2</span>
           <span class="rel-date">December 18, 2026</span>
@@ -258,7 +270,7 @@
         </div>
       </article>
 
-      <article class="release rv in" id="v1-2-1">
+      <article class="release" id="v1-2-1">
         <div class="rel-head">
           <span class="tag">1.2.1</span>
           <span class="rel-date">December 17, 2026</span>
@@ -301,7 +313,7 @@
         </div>
       </article>
 
-      <article class="release rv in" id="v1-2-0">
+      <article class="release" id="v1-2-0">
         <div class="rel-head">
           <span class="tag">1.2.0</span>
           <span class="rel-date">December 17, 2026</span>
@@ -362,7 +374,7 @@
         </div>
       </article>
 
-      <article class="release rv in" id="v1-1-0">
+      <article class="release" id="v1-1-0">
         <div class="rel-head">
           <span class="tag">v1.1.0</span>
           <span class="rel-date">December 17, 2026</span>
@@ -397,7 +409,7 @@
         </div>
       </article>
 
-      <article class="release rv in" id="v1-0-0">
+      <article class="release" id="v1-0-0">
         <div class="rel-head">
           <span class="tag">v1.0.0</span>
           <span class="tag mint">First release</span>
@@ -456,61 +468,51 @@
             From the next release, the admin of a self-hosted server sees a notice inside Kando with what is new, and chooses when to update. No more checking the website.</div>
         </div>
       </article>
-
-      <div class="end-cta rv">
-        <h3>Own your next project.</h3>
-        <p>Free forever on your own device. Self-hosted for your team for up to 10 people. Get early access to the hosted launch.</p>
-        <a class="btn btn-gold" href="index.html#waitlist">Join the waitlist</a>
-      </div>
     </div>
   </section>
+
+  <div class="wrap" style="padding-bottom:70px">
+    <div class="end-cta">
+      <h3>Own your next project.</h3>
+      <p>Free forever on your own device. Free on your own server with no user limit. Hosted from $0, with Pro and Team when your team grows.</p>
+      <a class="btn" href="https://app.kando.here">Get started</a>
+    </div>
+  </div>
 </main>
 
 <footer>
   <div class="wrap">
     <div class="foot">
-      <a class="brand" href="index.html" aria-label="Kando home"><div class="mark" style="width:32px;height:32px;font-size:16px;border-radius:9px">K</div><b>Kando</b></a>
+      <a class="brand" href="/" aria-label="Kando home"><span class="k">K</span><b>Kando</b></a>
       <nav aria-label="Footer">
-        <a href="index.html#why">Why Kando</a>
-        <a href="index.html#features">Features</a>
-        <a href="index.html#inside">Inside</a>
-        <a href="index.html#compare">Compare</a>
-        <a href="index.html#pricing">Pricing</a>
+        <a href="/#why">Why Kando</a>
+        <a href="/#features">Features</a>
+        <a href="/#inside">Inside</a>
+        <a href="/#compare">Compare</a>
+        <a href="/#pricing">Pricing</a>
         <a href="changelog.html">Changelog</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="https://github.com/Nom-nom-hub/kando">GitHub</a>
       </nav>
     </div>
     <div class="foot-base">
-      <span>© 2026 Kando. The project tool you own.</span>
-      <span>Free forever for local use. Self-hosted up to 10 active users.</span>
+      <span>&copy; 2026 Kando. The project tool you own, not rent.</span>
+      <span>Free forever for local use and self-hosting. Open source under AGPLv3. Hosted plans from $0.</span>
     </div>
   </div>
 </footer>
 
 <script>
 (function(){
-  var bar = document.getElementById('progress');
-  var nav = document.getElementById('nav');
-  function onScroll(){
-    var h = document.documentElement.scrollHeight - innerHeight;
-    var p = h > 0 ? (scrollY / h) * 100 : 0;
-    bar.style.width = p + '%';
-    nav.classList.toggle('scrolled', scrollY > 20);
+  var links=[].slice.call(document.querySelectorAll('#side-list a'));
+  var arts=[].slice.call(document.querySelectorAll('article.release'));
+  function set(id){links.forEach(function(l){l.classList.toggle('active', l.getAttribute('href')==='#'+id);});}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)set(e.target.id);});},{rootMargin:'-15% 0px -70% 0px',threshold:0});
+    arts.forEach(function(a){io.observe(a);});
   }
-  addEventListener('scroll', onScroll, {passive:true});
-  onScroll();
-
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, {threshold:.08, rootMargin:'0px 0px -6% 0px'});
-  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
-
-  var sideLinks = Array.prototype.slice.call(document.querySelectorAll('.side a'));
-  sideLinks.forEach(function(a){
-    a.addEventListener('click', function(){
-      sideLinks.forEach(function(l){ l.classList.remove('active'); });
-      a.classList.add('active');
-    });
-  });
 })();
 </script>
 </body>
