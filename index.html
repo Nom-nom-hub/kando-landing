@@ -47,8 +47,8 @@
   .js .rv.in{opacity:1;transform:none}
   .js .rv-blur{opacity:0;filter:blur(8px);transform:translateY(18px) scale(.985);transition:opacity 1s var(--ease),filter 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
   .js .rv-blur.in{opacity:1;filter:none;transform:none}
-  .line-mask{display:block;overflow:hidden;padding-bottom:.09em;margin-bottom:-.09em}
-  .line-mask>span{display:block;transform:translateY(112%);transition:transform 1.1s var(--ease);transition-delay:var(--d,0s)}
+  .line-mask{display:block;overflow:hidden;padding-bottom:.26em;margin-bottom:-.26em}
+  .line-mask>span{display:block;transform:translateY(135%);transition:transform 1.1s var(--ease);transition-delay:var(--d,0s)}
   .loaded .line-mask>span{transform:none}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -99,7 +99,7 @@
   .pill i{width:7px;height:7px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 0 rgba(184,74,44,.5);animation:pulse 2.2s infinite}
   .pill a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-2)}
   @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(184,74,44,.45)}70%{box-shadow:0 0 0 9px rgba(184,74,44,0)}100%{box-shadow:0 0 0 0 rgba(184,74,44,0)}}
-  .hero h1{font-size:clamp(50px,8.4vw,118px);line-height:.93;letter-spacing:-.04em;color:var(--ink);max-width:1050px}
+  .hero h1{font-size:clamp(50px,8.4vw,118px);line-height:.93;letter-spacing:-.04em;color:var(--ink);max-width:1050px;padding-bottom:.17em}
   .hero h1 em{color:var(--coral);position:relative;display:inline-block}
   .hero h1 em:after{content:"";position:absolute;left:2%;right:1%;bottom:.02em;height:.075em;border-radius:99px;background:linear-gradient(90deg,var(--coral),rgba(201,163,106,.9));opacity:.5;transform:scaleX(0);transform-origin:left;transition:transform 1.4s var(--ease) 1s}
   .loaded .hero h1 em:after{transform:scaleX(1)}
@@ -330,7 +330,6 @@
         <span class="pill"><i></i>Local-first project management</span>
         <span class="pill">Open source under AGPLv3</span>
         <span class="pill"><a href="changelog.html">v1.2.7 out now</a></span>
-        <a class="ph-badge" href="https://www.producthunt.com/products/kando-3?utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-kando-4" target="_blank" rel="noopener noreferrer"><img alt="Kando - The project board you own, not rent. | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1370799&amp;theme=light&amp;t=1797663412624" loading="eager"></a>
       </div>
       <h1>
         <span class="line-mask"><span style="--d:.05s">The project tool</span></span>
@@ -338,7 +337,7 @@
         <span class="line-mask"><span style="--d:.25s">not rent.</span></span>
       </h1>
       <div class="hero-sub">
-        <p class="rv">Kando gives you boards, calendars, timelines, dashboards and automation without handing your work to someone else's cloud. Free unlimited use on your own machine, and free on your own server for the whole team. Your data stays yours.</p>
+        <p class="rv">Kando gives you boards, calendars, timelines, dashboards and automation without handing your work to someone else's cloud. Free unlimited use on your own machine, and free on your own server for the whole team. Prefer us to host it? Team is $30 a month flat, however many people you add.</p>
         <div>
           <div class="hero-ctas rv" style="--d:.1s">
             <a class="btn btn-ink" href="https://app.kando.here">Get started</a>
@@ -347,7 +346,7 @@
           <div class="hero-note rv" style="--d:.2s">
             <span>Free plan for up to 3 people</span>
             <span><a href="https://github.com/Nom-nom-hub/kando/releases/download/v1.2.7/Kando-Setup-1.2.7.exe" style="text-decoration:underline;text-underline-offset:3px">Download for Windows</a></span>
-            <span>Your boards never leave your machine</span>
+            <span>Local and self-hosted boards stay with you</span>
           </div>
 
         </div>
@@ -537,7 +536,7 @@
           <p class="eyebrow rv">Open by design</p>
           <h2 class="rv" style="--d:.08s">Own the software. <em style="color:var(--green)">Own the stack.</em></h2>
         </div>
-        <p class="lead rv" style="--d:.16s">Kando is open source under AGPLv3. Run it on your laptop, on a small server in your office, or use hosted Kando when it opens. No seat counting, no lock-in.</p>
+        <p class="lead rv" style="--d:.16s">Kando is open source under AGPLv3. Run it on your laptop, on a small server in your office, or use hosted Kando, open now. No seat counting, no lock-in.</p>
       </div>
       <div class="open-grid">
         <article class="open-card rv">
@@ -695,7 +694,7 @@
           <a class="btn btn-line" href="https://app.kando.here">Get started free</a>
         </article>
       </div>
-      <p class="price-note rv">Hosted sign-up is open now on the Free plan: up to 3 active people, every view included. Paid plans are not on sale yet; we will say so here when they open. The local app and the self-hosted server are free with every built feature unlocked, including the team server for any number of members. If a licence expires or a team downgrades, the data stays open and nothing is deleted or locked. Read-only guests never use a paid seat.</p>
+      <p class="price-note rv">Hosted Kando is open: start on the Free plan with up to 3 active people and every view included, then upgrade to Pro or Team from Plan &amp; billing in your workspace. The local app and the self-hosted server are free with every built feature unlocked, including the team server for any number of members. If a licence expires or a team downgrades, the data stays open and nothing is deleted or locked. Read-only guests never use a paid seat.</p>
     </div>
   </section>
   <section class="promise sec-pad" aria-labelledby="promise-title">
