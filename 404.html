@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Page not found — Kando</title>
+<meta name="description" content="This page is not here. Go back to kando.here or open the Kando app." />
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#f4efe5" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+<link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f4efe5;--paper-2:#ece5d6;--cream:#fdfbf7;--ink:#1b221d;
+    --muted:#6b746b;--line:rgba(27,34,29,.12);--coral:#b84a2c;--coral-bright:#cf5a38;
+    --green:#27634a;--serif:"Fraunces",Georgia,"Times New Roman",serif;
+    --sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{width:min(1200px,calc(100% - 48px));margin:0 auto}
+  @media(max-width:720px){.wrap{width:calc(100% - 36px)}}
+  h1{font-family:var(--serif);font-weight:500;letter-spacing:-.025em;line-height:1.02;margin:0;font-size:clamp(44px,7vw,92px)}
+  h1 em{font-style:italic;color:var(--coral)}
+  header.nav{border-bottom:1px solid var(--line);background:rgba(244,239,229,.86);backdrop-filter:blur(16px)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+  .mark{width:38px;height:38px;border-radius:11px;flex:none;box-shadow:0 8px 18px -10px rgba(27,34,29,.6)}
+  .brand b{font-family:var(--serif);font-size:24px;font-weight:600;letter-spacing:-.01em}
+  .nav-links{display:flex;gap:28px;font-size:14.5px;font-weight:600}
+  .nav-links a{text-decoration:none;opacity:.68;transition:opacity .25s}
+  .nav-links a:hover{opacity:1}
+  @media(max-width:960px){.nav-links{display:none}}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent;transition:transform .3s,background .3s,border-color .3s;line-height:1}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-ink{background:var(--ink);color:var(--cream)}
+  .btn-coral{background:var(--coral);color:var(--cream)}
+  .btn-line{border-color:var(--line);background:var(--cream);color:var(--ink)}
+  main{position:relative;padding:110px 0 120px;overflow:hidden}
+  .glow{position:absolute;width:620px;height:620px;border-radius:50%;right:-180px;top:-240px;background:radial-gradient(closest-side,rgba(184,74,44,.16),transparent 72%);pointer-events:none}
+  .glow.b2{left:-220px;right:auto;top:auto;bottom:-360px;background:radial-gradient(closest-side,rgba(39,99,74,.14),transparent 72%)}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:800;color:var(--coral);margin:0 0 22px}
+  .eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--coral)}
+  .lead{font-size:clamp(17px,1.6vw,21px);line-height:1.6;color:var(--muted);max-width:620px;margin:24px 0 0}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+  .fine{margin-top:22px;font-size:14px;color:var(--muted)}
+  .fine a{color:var(--ink);font-weight:700;text-underline-offset:3px}
+  footer{border-top:1px solid var(--line);padding:32px 0 40px;font-size:13.5px;color:var(--muted)}
+  .foot{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .foot nav{display:flex;gap:18px;flex-wrap:wrap}
+  .foot a{text-decoration:none}
+  .foot a:hover{text-decoration:underline}
+  .foot-base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="Kando home">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#1b221d"/><path d="M13.5 10.5v19M13.5 21.2l9.6-10.7M16 24.2l8.8 6.3" stroke="#f4efe5" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="31.2" cy="11.6" r="3.1" fill="#c8583a"/></svg>
+      <b>Kando</b>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="/#why">Why Kando</a>
+      <a href="/#features">Features</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/changelog.html">Changelog</a>
+    </nav>
+    <div class="nav-right">
+      <a class="btn btn-coral" href="https://app.kando.here">Get started</a>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="glow b2" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">404 · Page not found</p>
+    <h1>This page is<br /><em>not here.</em></h1>
+    <p class="lead">The link may be old, or the address may have a typo. Your boards are safe. Go back to the home page, or open Kando to get back to your work.</p>
+    <div class="actions">
+      <a class="btn btn-ink" href="/">Back to home</a>
+      <a class="btn btn-coral" href="https://app.kando.here">Open Kando</a>
+      <a class="btn btn-line" href="/support.html">Get help</a>
+    </div>
+    <p class="fine">Looking for something else? Try <a href="/changelog.html">the changelog</a> or <a href="/demo/">the live demo</a>.</p>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="brand" href="/" aria-label="Kando home">
+        <svg class="mark" viewBox="0 0 40 40" aria-hidden="true" style="width:32px;height:32px;border-radius:9px"><rect width="40" height="40" rx="11" fill="#f4efe5"/><path d="M13.5 10.5v19M13.5 21.2l9.6-10.7M16 24.2l8.8 6.3" stroke="#1b221d" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="31.2" cy="11.6" r="3.1" fill="#c8583a"/></svg>
+        <b>Kando</b>
+      </a>
+      <nav aria-label="Footer">
+        <a href="/#why">Why Kando</a>
+        <a href="/#features">Features</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/changelog.html">Changelog</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html">Terms</a>
+        <a href="https://github.com/Nom-nom-hub/kando" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+    <div class="foot-base">
+      <span>&copy; 2026 Kando. The project tool you own.</span>
+      <span>Free forever for local use and self-hosting. Open source under AGPLv3. Hosted plans from $0.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
