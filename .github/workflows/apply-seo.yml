@@ -38,7 +38,7 @@ jobs:
           rm -rf node_modules package.json package-lock.json render-og.mjs
       - name: Apply head metadata and add logo
         run: |
-          git apply .github/index-head.patch
+          git apply --recount .github/index-head.patch
           cp demo/icons/icon-512.png icon-512.png
           git rm -q .github/index-head.patch .github/workflows/apply-seo.yml
       - name: Commit as Teck
