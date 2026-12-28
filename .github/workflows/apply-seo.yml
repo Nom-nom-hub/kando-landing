@@ -1,0 +1,50 @@
+name: Apply landing SEO files
+
+on:
+  push:
+    branches: [seo-meta-and-root-files]
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: seo-meta-and-root-files
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Render 1200x630 share image
+        run: |
+          npm init -y >/dev/null
+          npm i playwright@1.66.0 --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          cat > render-og.mjs <<'EOF'
+          import { chromium } from 'playwright';
+          import path from 'node:path';
+          const browser = await chromium.launch();
+          const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
+          await page.goto('file://' + path.resolve('og-card.html'), { waitUntil: 'networkidle' });
+          await page.evaluate(() => document.fonts.ready);
+          await page.waitForTimeout(500);
+          await page.screenshot({ path: 'og-image.png', type: 'png' });
+          await browser.close();
+          EOF
+          node render-og.mjs
+          rm -rf node_modules package.json package-lock.json render-og.mjs
+      - name: Apply head metadata and add logo
+        run: |
+          git apply .github/index-head.patch
+          cp demo/icons/icon-512.png icon-512.png
+          git rm -q .github/index-head.patch .github/workflows/apply-seo.yml
+      - name: Commit as Teck
+        run: |
+          git config user.name "Teck"
+          git config user.email "ftwenty903@gmail.com"
+          git add -A
+          git commit -m "Add SEO metadata, share image and root discovery files"
+          git push
