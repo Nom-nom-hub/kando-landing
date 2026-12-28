@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kando.here/sitemap.xml
