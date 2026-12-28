@@ -1,0 +1,22 @@
+# Kando
+
+> Kando is a local-first project workspace. It gives you boards, calendars, timelines, dashboards and automation. It is free on your own machine, free on your own server with no user limit, and open source under AGPLv3. Hosted Kando is free for up to 3 active people, with Pro and Team plans for more. Your data stays yours.
+
+## Main pages
+
+- [Home](https://kando.here/): What Kando is, features, comparison with Trello, and pricing.
+- [Pricing](https://kando.here/#pricing): Free, Pro ($39 a year) and Team ($30 a month flat) plans.
+- [Changelog](https://kando.here/changelog.html): Every Kando release in the open.
+- [Live demo](https://kando.here/demo/): Try Kando in the browser without an account.
+- [Support](https://kando.here/support.html): Get help, report a bug, and read common fixes.
+
+## App and source
+
+- [Kando app](https://app.kando.here): Sign in or create a hosted workspace.
+- [Windows app download](https://github.com/Nom-nom-hub/kando/releases/download/v1.2.7/Kando-Setup-1.2.7.exe): The latest Kando desktop installer for Windows.
+- [Source code on GitHub](https://github.com/Nom-nom-hub/kando): Open source under AGPLv3. Includes the server, web app, desktop app and MCP docs.
+
+## Legal
+
+- [Terms of service](https://kando.here/terms.html): Terms for using Kando hosted at app.kando.here.
+- [Privacy policy](https://kando.here/privacy.html): How Kando handles your data on the hosted service.
